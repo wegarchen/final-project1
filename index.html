@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>
+        國立東華大學 資訊工程學系暨研究所
+    </title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<div id="navbar"></div>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero reveal">
+
+    <h1 data-key="heroTitle">
+        國立東華大學 | 資訊工程學系暨研究所
+    </h1>
+
+    <p data-key="heroSubtitle">
+        National Dong Hwa University CSIE
+    </p>
+
+    <div class="hero-buttons">
+
+        <a class="btn btn-secondary"
+           href="news.html"
+           data-key="heroNews">
+
+            最新消息
+
+        </a>
+
+        <a class="btn btn-secondary"
+           href="courses.html"
+           data-key="heroCourses">
+
+            課程資訊
+
+        </a>
+
+        <a class="btn btn-secondary"
+           href="department.html"
+           data-key="heroDepartment">
+
+            系所資訊
+
+        </a>
+
+        <button class="btn btn-ghost"
+                onclick="scrollToNews()"
+                data-key="heroExplore">
+
+            探索更多
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTENT ================= -->
+
+<section class="content">
+
+    <div class="card reveal">
+
+        <h2 data-key="cardNewsTitle">
+            最新消息
+        </h2>
+
+        <p data-key="cardNewsText">
+            2026 AI 技術研討會即將開始。
+        </p>
+
+    </div>
+
+    <div class="card reveal">
+
+        <h2 data-key="cardCourseTitle">
+            課程資訊
+        </h2>
+
+        <p data-key="cardCourseText">
+            新增 Cyber Security 與 AI 課程。
+        </p>
+
+    </div>
+
+    <div class="card reveal">
+
+        <h2 data-key="cardEventTitle">
+            學生活動
+        </h2>
+
+        <p data-key="cardEventText">
+            程式競賽開始報名。
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= NEWS ================= -->
+
+<section class="news-section reveal">
+
+    <h2 data-key="newsTitle">
+        最新消息
+    </h2>
+
+    <div class="news-item">
+        <a href="#" data-key="news1">
+            AI Symposium 2026 開始報名
+        </a>
+    </div>
+
+    <div class="news-item">
+        <a href="#" data-key="news2">
+            資安競賽隊伍招募中
+        </a>
+    </div>
+
+    <div class="news-item">
+        <a href="#" data-key="news3">
+            新增人工智慧與機器學習課程
+        </a>
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+
+            <h3 data-key="footerTitle">
+                國立東華大學 資訊工程學系
+            </h3>
+
+            <p>
+                National Dong Hwa University CSIE
+            </p>
+
+            <p>
+                Cyberpunk Themed Department Website
+            </p>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h4 data-key="contactTitle">
+                聯絡資訊
+            </h4>
+
+            <p data-key="contact1">
+                專線｜03-890-5012 葉助理 (研究所)
+            </p>
+
+            <p data-key="contact2">
+                03-890-5016 吳助理 (大學部外籍生)
+            </p>
+
+            <p data-key="contact3">
+                03-890-5036 謝助理 (大學部本籍生)
+            </p>
+
+            <p data-key="contact4">
+                03-890-5014 黃助理 (外籍生業務)
+            </p>
+
+            <p data-key="contact5">
+                03-890-5026 謝助理 (外籍生業務)
+            </p>
+
+            <p data-key="contact6">
+                03-890-5013 林技術師
+            </p>
+
+            <p data-key="fax">
+                傳真｜03-890-0168
+            </p>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h4 data-key="addressTitle">
+                地址
+            </h4>
+
+            <p data-key="address1">
+                974301 花蓮縣壽豐鄉
+            </p>
+
+            <p data-key="address2">
+                大學路二段一號
+            </p>
+
+            <p data-key="address3">
+                理工二館 三樓 E309 室
+            </p>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h4 data-key="quickLinks">
+                快速連結
+            </h4>
+
+            <a href="index.html" data-key="home">
+                首頁
+            </a>
+
+            <a href="news.html" data-key="heroNews">
+                最新消息
+            </a>
+
+            <a href="courses.html" data-key="heroCourses">
+                課程資訊
+            </a>
+
+            <a href="department.html" data-key="heroDepartment">
+                系所資訊
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 NDHU Cyberpunk website by student
+    </div>
+
+</footer>
+
+<!-- ================= JS ================= -->
+
+<script>
+
+function scrollToNews() {
+
+    document.querySelector('.news-section')
+        .scrollIntoView({
+            behavior: 'smooth'
+        });
+
+}
+
+function reveal() {
+
+    const elements =
+        document.querySelectorAll('.reveal');
+
+    for (let el of elements) {
+
+        const top =
+            el.getBoundingClientRect().top;
+
+        if (top < window.innerHeight - 100) {
+
+            el.classList.add('active');
+
+        }
+
+    }
+
+}
+
+window.addEventListener('scroll', reveal);
+
+reveal();
+
+</script>
+
+<!-- ================= LANGUAGE SYSTEM ================= -->
+
+<script>
+
+const langData = {
+
+    zh: {
+
+        future: "未來學生",
+        news: "最新消息",
+        department: "系所資訊",
+        courses: "課程資訊",
+        research: "學術研究",
+        events: "學生活動",
+        resources: "學生資源",
+        alumni: "系友天地",
+        login: "登入",
+
+        heroTitle:
+            "國立東華大學 | 資訊工程學系暨研究所",
+
+        heroSubtitle:
+            "National Dong Hwa University CSIE",
+
+        heroNews:
+            "最新消息",
+
+        heroCourses:
+            "課程資訊",
+
+        heroDepartment:
+            "系所資訊",
+
+        heroExplore:
+            "探索更多",
+
+        cardNewsTitle:
+            "最新消息",
+
+        cardNewsText:
+            "2026 AI 技術研討會即將開始。",
+
+        cardCourseTitle:
+            "課程資訊",
+
+        cardCourseText:
+            "新增 Cyber Security 與 AI 課程。",
+
+        cardEventTitle:
+            "學生活動",
+
+        cardEventText:
+            "程式競賽開始報名。",
+
+        newsTitle:
+            "最新消息",
+
+        news1:
+            "AI Symposium 2026 開始報名",
+
+        news2:
+            "資安競賽隊伍招募中",
+
+        news3:
+            "新增人工智慧與機器學習課程",
+
+        footerTitle:
+            "國立東華大學 資訊工程學系",
+
+        contactTitle:
+            "聯絡資訊",
+
+        addressTitle:
+            "地址",
+
+        quickLinks:
+            "快速連結",
+
+        home:
+            "首頁",
+
+        fax:
+            "傳真｜03-890-0168"
+    },
+
+    en: {
+
+        future: "Future Students",
+        news: "News",
+        department: "Department",
+        courses: "Courses",
+        research: "Research",
+        events: "Events",
+        resources: "Resources",
+        alumni: "Alumni",
+        login: "Login",
+
+        heroTitle:
+            "National Dong Hwa University | Department of Computer Science and Information Engineering",
+
+        heroSubtitle:
+            "National Dong Hwa University CSIE",
+
+        heroNews:
+            "News",
+
+        heroCourses:
+            "Courses",
+
+        heroDepartment:
+            "Department",
+
+        heroExplore:
+            "Explore More",
+
+        cardNewsTitle:
+            "News",
+
+        cardNewsText:
+            "2026 AI Symposium is coming soon.",
+
+        cardCourseTitle:
+            "Courses",
+
+        cardCourseText:
+            "New Cyber Security and AI courses added.",
+
+        cardEventTitle:
+            "Student Activities",
+
+        cardEventText:
+            "Programming competition registration is now open.",
+
+        newsTitle:
+            "Latest News",
+
+        news1:
+            "AI Symposium 2026 Registration Open",
+
+        news2:
+            "Cyber Security Competition Team Recruitment",
+
+        news3:
+            "New AI and Machine Learning Courses Added",
+
+        footerTitle:
+            "NDHU Department of CSIE",
+
+        contactTitle:
+            "Contact Information",
+
+        addressTitle:
+            "Address",
+
+        quickLinks:
+            "Quick Links",
+
+        home:
+            "Home",
+
+        fax:
+            "Fax｜03-890-0168"
+    }
+
+};
+
+function setLang(lang) {
+
+    localStorage.setItem("lang", lang);
+
+    document.querySelectorAll("[data-key]")
+        .forEach(el => {
+
+        const key = el.dataset.key;
+
+        if (langData[lang][key]) {
+
+            el.innerText =
+                langData[lang][key];
+
+        }
+
+    });
+
+}
+
+</script>
+
+<!-- ================= NAVBAR LOAD ================= -->
+
+<script>
+
+fetch("components/navbar.html")
+
+    .then(res => res.text())
+
+    .then(html => {
+
+        document.getElementById("navbar")
+            .innerHTML = html;
+
+        setLang(
+            localStorage.getItem("lang") || "zh"
+        );
+
+    });
+
+</script>
+
+</body>
+</html>
+```

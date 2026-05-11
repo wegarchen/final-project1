@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>管理後台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div id="navbar"></div>
+<!-- 側邊欄 -->
+
+<div class="admin-menu">
+
+    <a href="#" class="menu-item active">
+        <span class="menu-icon"></span>
+        公告管理
+    </a>
+
+    <a href="#" class="menu-item">
+        <span class="menu-icon"></span>
+        課程管理
+    </a>
+
+    <a href="#" class="menu-item">
+        <span class="menu-icon"></span>
+        檔案上傳
+    </a>
+
+    <a href="#" class="menu-item">
+        <span class="menu-icon"></span>
+        使用者管理
+    </a>
+
+</div>
+
+<!-- 主內容 -->
+<div class="admin-main">
+
+    <h1>新增公告</h1>
+
+    <div class="admin-card">
+
+        <!-- 標題 -->
+        <label>公告標題</label>
+        <input type="text"
+               id="newsTitle"
+               placeholder="輸入公告標題">
+
+        <!-- 類別 -->
+        <label>公告類別</label>
+        <select id="newsCategory">
+
+            <option>最新消息</option>
+            <option>招生資訊</option>
+            <option>課程資訊</option>
+            <option>活動公告</option>
+
+        </select>
+
+        <!-- 日期 -->
+        <label>發布日期</label>
+        <input type="date"
+               id="newsDate">
+
+        <!-- 上傳檔案 -->
+        <label>上傳附件</label>
+        <input type="file">
+
+        <!-- 內容 -->
+        <label>公告內容</label>
+        <textarea id="newsContent"
+                  rows="8"
+                  placeholder="輸入公告內容..."></textarea>
+
+        <!-- 發布按鈕 -->
+        <button onclick="publishNews()">
+            發布公告
+        </button>
+
+    </div>
+
+</div>
+
+<!-- JS：發布公告 -->
+<script>
+
+function publishNews() {
+
+    // 取得輸入資料
+    const title =
+        document.getElementById("newsTitle").value;
+
+    const category =
+        document.getElementById("newsCategory").value;
+
+    const date =
+        document.getElementById("newsDate").value;
+
+    const content =
+        document.getElementById("newsContent").value;
+
+    // 基本檢查（避免空白）
+    if (!title || !date || !content) {
+        alert("請填寫完整資料！");
+        return;
+    }
+
+    // 建立公告物件
+    const news = {
+        title: title,
+        category: category,
+        date: date,
+        content: content
+    };
+
+    // 取得舊資料
+    let newsList =
+        JSON.parse(localStorage.getItem("newsList")) || [];
+
+    // 加入新公告
+    newsList.push(news);
+
+    // 存回 localStorage
+    localStorage.setItem(
+        "newsList",
+        JSON.stringify(newsList)
+    );
+
+    alert("公告發布成功！");
+
+    // 清空輸入欄
+    document.getElementById("newsTitle").value = "";
+    document.getElementById("newsDate").value = "";
+    document.getElementById("newsContent").value = "";
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cyberpunk CS Department</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- 🔥 ONLY ONE NAVBAR（components 注入） -->
+<div id="navbar"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero reveal">
+    <h1>國立東華大學 | 資訊工程學系暨研究所</h1>
+    <p>National Dong Hwa University CSIE</p>
+
+    <div class="hero-buttons">
+
+        <a href="department.html">
+            <button>系所資訊</button>
+        </a>
+
+        <a href="courses.html">
+            <button>課程資訊</button>
+        </a>
+
+        <a href="login.html">
+            <button>登入系統</button>
+        </a>
+
+        <button onclick="document.querySelector('.news-section').scrollIntoView({ behavior: 'smooth' })">
+            探索更多
+        </button>
+
+    </div>
+</section>
+
+<!-- ===== CONTENT ===== -->
+<section class="content">
+
+    <div class="card">
+        <h2>最新消息</h2>
+        <p>2026 AI 技術研討會即將開始。</p>
+    </div>
+
+    <div class="card">
+        <h2>課程資訊</h2>
+        <p>新增 Cyber Security 與 AI 課程。</p>
+    </div>
+
+    <div class="card">
+        <h2>學生活動</h2>
+        <p>程式競賽開始報名。</p>
+    </div>
+
+</section>
+
+<!-- ===== NEWS ===== -->
+<section class="news-section reveal">
+
+    <h2 class="section-title">最新消息</h2>
+
+    <div class="news-box">
+
+        <div class="news-item">
+            <span class="news-date">2026-05-10</span>
+            <a href="#">AI Symposium 2026 開始報名</a>
+        </div>
+
+        <div class="news-item">
+            <span class="news-date">2026-05-08</span>
+            <a href="#">資安競賽隊伍招募中</a>
+        </div>
+
+        <div class="news-item">
+            <span class="news-date">2026-05-06</span>
+            <a href="#">新增人工智慧與機器學習課程</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>國立東華大學 資訊工程學系</h3>
+            <p>National Dong Hwa University CSIE</p>
+            <p>Cyberpunk Themed Department Website</p>
+        </div>
+
+        <div class="footer-box">
+            <h4>聯絡資訊</h4>
+            <p>地址：花蓮縣壽豐鄉大學路二段1號</p>
+            <p>電話：03-890-5012</p>
+            <p>Email：csie@ndhu.edu.tw</p>
+        </div>
+
+        <div class="footer-box">
+            <h4>系辦分機</h4>
+            <p>03-890-5012 葉助理（研究所）</p>
+            <p>03-890-5016 吳助理（大學部外籍生）</p>
+            <p>03-890-5036 謝助理（大學部本籍生）</p>
+            <p>03-890-5014 黃助理（外籍生業務）</p>
+            <p>03-890-5026 謝助理（外籍生業務）</p>
+            <p>03-890-5013 林技術師</p>
+
+            <p style="margin-top:10px;">
+                <a href="#assistant">本系分機查詢</a>
+            </p>
+
+        </div>
+
+        <div class="footer-box">
+            <h4>快速連結</h4>
+            <a href="index.html">首頁</a><br>
+            <a href="about.html">系所資訊</a><br>
+            <a href="courses.html">課程資訊</a><br>
+            <a href="login.html">登入</a><br>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 NDHU CSIE | Cyberpunk Student Project
+    </div>
+
+</footer>
+
+<div id="assistant"></div>
+
+<!-- ===== SCROLL ANIMATION ===== -->
+<script>
+function reveal() {
+
+    const elements = document.querySelectorAll('.reveal');
+
+    for (let el of elements) {
+
+        const windowHeight = window.innerHeight;
+        const top = el.getBoundingClientRect().top;
+
+        const showPoint = 100;
+
+        if (top < windowHeight - showPoint) {
+            el.classList.add('active');
+        }
+    }
+}
+
+window.addEventListener('scroll', reveal);
+reveal();
+</script>
+
+<!-- ===== NAVBAR FIXED VERSION ===== -->
+<script>
+
+fetch("components/navbar.html")
+    .then(res => res.text())
+    .then(html => {
+
+        const container = document.getElementById("navbar");
+
+        container.innerHTML = html;
+        const navbar = container;
+
+        const page = location.pathname.split("/").pop();
+
+        let current = "index";
+
+        if (page.includes("news")) current = "news";
+        if (page.includes("department")) current = "department";
+        if (page.includes("courses")) current = "courses";
+        if (page.includes("login")) current = "login";
+        navbar.querySelectorAll(".nav-links a").forEach(a => {
+
+            if (a.dataset.page === current) {
+                a.classList.add("active");
+            }
+
+        });
+
+        // ===== language init =====
+        if (typeof setLang === "function") {
+            setLang(localStorage.getItem("lang") || "zh");
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

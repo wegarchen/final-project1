@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>課程資訊</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div id="navbar"></div>
+<div class="navbar">
+    <div class="logo">NDHU CSIE</div>
+
+    <div class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="news.html">最新消息</a>
+        <a href="department.html">系所資訊</a>
+        <a href="courses.html" class="active">課程資訊</a>
+        <a href="login.html">登入</a>
+        <a href="index-en.html">English</a>
+    </div>
+</div>
+
+<!-- 🔥 頁面標題 -->
+<h1 class="page-title">課程資訊</h1>
+
+<!-- 🔥 課程表 -->
+<table class="course-table">
+
+    <tr>
+        <th>年級</th>
+        <th>課程名稱</th>
+        <th>內容</th>
+    </tr>
+
+    <tr>
+        <td>大一</td>
+        <td>程式設計</td>
+        <td>C / Python 基礎語法</td>
+    </tr>
+
+    <tr>
+        <td>大二</td>
+        <td>資料結構</td>
+        <td>Linked List / Tree / Graph</td>
+    </tr>
+
+    <tr>
+        <td>大三</td>
+        <td>作業系統</td>
+        <td>Process / Memory / Scheduling</td>
+    </tr>
+
+    <tr>
+        <td>大三</td>
+        <td>資料庫系統</td>
+        <td>SQL / Database Design</td>
+    </tr>
+
+    <tr>
+        <td>大四</td>
+        <td>專題製作</td>
+        <td>系統開發與研究實作</td>
+    </tr>
+
+</table>
+
+<!-- 🔥 Footer（如果你還沒做共用，就保留） -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>NDHU CSIE</h3>
+            <p>Cyberpunk University Website</p>
+        </div>
+
+        <div class="footer-box">
+            <h4>聯絡資訊</h4>
+            <p>03-890-5012</p>
+            <p>csie@ndhu.edu.tw</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Cyberpunk CSIE
+    </div>
+
+</footer>
+
+<script>
+function reveal() {
+
+    const elements = document.querySelectorAll('.reveal');
+
+    for (let el of elements) {
+
+        const windowHeight = window.innerHeight;
+
+        const top = el.getBoundingClientRect().top;
+
+        const showPoint = 100;
+
+        if (top < windowHeight - showPoint) {
+            el.classList.add('active');
+        }
+    }
+}
+
+window.addEventListener('scroll', reveal);
+
+reveal(); // 頁面一開始先跑一次
+</script>
+
+</body>
+</html>

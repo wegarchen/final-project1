@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cyberpunk CS Department</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div id="navbar"></div>
+    <div class="navbar">
+        <div class="logo">NDHU CSIE</div>
+
+        <div class="nav-links">
+            <a href="#">未來學生</a>
+            <a href="#">最新消息</a>
+            <a href="#">系所資訊</a>
+            <a href="#">課程資訊</a>
+            <a href="#">學術研究</a>
+            <a href="#">學生活動</a>
+            <a href="#">學生資源</a>
+            <a href="#">系友天地</a>
+            <a href="#">登入</a>
+            <a href="#">English</a>
+        </div>
+    </div>
+
+    <section class="hero">
+        <h1>系所資訊</h1>
+        <p>National Dong Hwa University CSIE</p>
+
+        <button>Explore More</button>
+    </section>
+
+    <section class="department-info">
+
+    <div class="info-box">
+
+        <h2>系所簡介</h2>
+
+        <p>
+            本系致力於人工智慧、資訊安全、
+            網路技術與軟體工程領域發展，
+            培育具有創新能力與實務能力之資訊人才。
+        </p>
+
+    </div>
+
+    <div class="info-box">
+
+        <h2>教育目標</h2>
+
+        <p>
+            培養學生具備資訊理論、
+            程式設計、
+            系統開發與研究能力。
+        </p>
+
+    </div>
+
+    </section>
+
+    <!-- 最新消息區塊 -->
+<section class="news-section">
+
+    <h2 class="section-title">最新消息</h2>
+
+    <div class="news-box">
+
+        <div class="news-item">
+            <span class="news-date">2026-05-10</span>
+
+            <a href="#">
+                AI Symposium 2026 開始報名
+            </a>
+        </div>
+
+        <div class="news-item">
+            <span class="news-date">2026-05-08</span>
+
+            <a href="#">
+                資安競賽隊伍招募中
+            </a>
+        </div>
+
+        <div class="news-item">
+            <span class="news-date">2026-05-06</span>
+
+            <a href="#">
+                新增人工智慧與機器學習課程
+            </a>
+        </div>
+        
+    </div>
+
+</section>
+<script>
+function reveal() {
+
+    const elements = document.querySelectorAll('.reveal');
+
+    for (let el of elements) {
+
+        const windowHeight = window.innerHeight;
+
+        const top = el.getBoundingClientRect().top;
+
+        const showPoint = 100;
+
+        if (top < windowHeight - showPoint) {
+            el.classList.add('active');
+        }
+    }
+}
+
+window.addEventListener('scroll', reveal);
+
+reveal(); // 頁面一開始先跑一次
+</script>
+
+</body>
+window.addEventListener("DOMContentLoaded", () => {
+
+    fetch("components/navbar.html")
+        .then(res => res.text())
+        .then(data => {
+
+            document.getElementById("navbar").innerHTML = data;
+
+            // 🔥 等 navbar 出現後才切語言
+            setLang(localStorage.getItem("lang") || "zh");
+        });
+
+});
+</html>

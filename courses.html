@@ -1,0 +1,38 @@
+<div class="navbar">
+    <div class="logo">NDHU CSIE</div>
+
+    <div class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="news.html">最新消息</a>
+        <a href="department.html">系所資訊</a>
+        <a href="courses.html">課程資訊</a>
+        <a href="login.html">登入</a>
+        <a href="index-en.html">English</a>
+    </div>
+</div>
+<script>
+fetch("components/navbar.html")
+    .then(res => res.text())
+    .then(data => {
+
+        document.getElementById("navbar").innerHTML = data;
+
+        const page = location.pathname.split("/").pop();
+
+        let current = "index";
+
+        if (page.includes("news")) current = "news";
+        if (page.includes("department")) current = "department";
+        if (page.includes("courses")) current = "courses";
+        if (page.includes("login")) current = "login";
+
+        document.querySelectorAll(".nav-links a").forEach(a => {
+
+            if (a.dataset.page === current) {
+                a.classList.add("active");
+            }
+
+        });
+
+    });
+</script>
